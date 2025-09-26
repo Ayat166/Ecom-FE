@@ -1,0 +1,90 @@
+<div class="product-create">
+  <h2>Create Product</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-group">
+      <label for="productCode">Product Code</label>
+      <input 
+        id="productCode" 
+        formControlName="productCode" 
+        [class.error]="form.get('productCode')?.invalid && form.get('productCode')?.touched"
+      />
+      <div *ngIf="form.get('productCode')?.invalid && form.get('productCode')?.touched" class="error-message">
+        <span *ngIf="form.get('productCode')?.errors?.['required']">Product code is required</span>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input 
+        id="name" 
+        formControlName="name" 
+        [class.error]="form.get('name')?.invalid && form.get('name')?.touched"
+      />
+      <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="error-message">
+        <span *ngIf="form.get('name')?.errors?.['required']">Name is required</span>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="category">Category</label>
+      <input 
+        id="category" 
+        formControlName="category" 
+        [class.error]="form.get('category')?.invalid && form.get('category')?.touched"
+      />
+      <div *ngIf="form.get('category')?.invalid && form.get('category')?.touched" class="error-message">
+        <span *ngIf="form.get('category')?.errors?.['required']">Category is required</span>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="price">Price</label>
+      <input 
+        id="price" 
+        type="number" 
+        formControlName="price" 
+        [class.error]="form.get('price')?.invalid && form.get('price')?.touched"
+      />
+      <div *ngIf="form.get('price')?.invalid && form.get('price')?.touched" class="error-message">
+        <span *ngIf="form.get('price')?.errors?.['required']">Price is required</span>
+        <span *ngIf="form.get('price')?.errors?.['min']">Price must be greater than 0</span>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="minimumQuantity">Minimum Quantity</label>
+      <input 
+        id="minimumQuantity" 
+        type="number" 
+        formControlName="minimumQuantity" 
+        [class.error]="form.get('minimumQuantity')?.invalid && form.get('minimumQuantity')?.touched"
+      />
+      <div *ngIf="form.get('minimumQuantity')?.invalid && form.get('minimumQuantity')?.touched" class="error-message">
+        <span *ngIf="form.get('minimumQuantity')?.errors?.['required']">Minimum quantity is required</span>
+        <span *ngIf="form.get('minimumQuantity')?.errors?.['min']">Minimum quantity must be at least 1</span>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="discountRate">Discount Rate</label>
+      <input 
+        id="discountRate" 
+        type="number" 
+        formControlName="discountRate" 
+        [class.error]="form.get('discountRate')?.invalid && form.get('discountRate')?.touched"
+      />
+      <div *ngIf="form.get('discountRate')?.invalid && form.get('discountRate')?.touched" class="error-message">
+        <span *ngIf="form.get('discountRate')?.errors?.['min']">Discount rate cannot be negative</span>
+        <span *ngIf="form.get('discountRate')?.errors?.['max']">Discount rate cannot exceed 100</span>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label>Image</label>
+      <input type="file" (change)="onFile($event)" />
+    </div>
+    
+    <div *ngIf="error" class="error">{{ error }}</div>
+    <button type="submit" [disabled]="loading || form.invalid">{{ loading ? 'Creating...' : 'Create' }}</button>
+  </form>
+</div>

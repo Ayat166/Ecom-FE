@@ -1,0 +1,42 @@
+<div class="products">
+  <div class="products-header">
+    <h2>Products</h2>
+    <div class="actions">
+      <ng-container *ngIf="(productAuth$ | async)">
+        <a routerLink="/products/create" class="btn">Create Product</a>
+      </ng-container>
+    </div>
+  </div>
+  <ng-container *ngIf="unauthorized">
+    <div class="unauth">You must <a routerLink="/login">login</a> to view products.</div>
+  </ng-container>
+
+  <ng-container *ngIf="error">
+    <div class="error">{{ error }}</div>
+  </ng-container>
+
+  <ng-container *ngIf="!unauthorized && !error">
+
+
+    <div *ngIf="products.length; else empty">
+      <div class="grid">
+        <div class="card" *ngFor="let p of products">
+        <img [src]="getProductImageUrl(p)" alt="{{p.name}}" (error)="onImgError($event)" />
+        <div class="image-indicator" *ngIf="hasLocalImage(p)">
+          <small>📱 Local Storage</small>
+        </div>
+        <ng-template #noImg>
+          <img src="/assets/placeholder.svg" alt="no image" />
+        </ng-template>
+        <div class="meta">
+          <h3>{{ p.name }}</h3>
+          <div>Code: {{ p.productCode }}</div>
+          <div>Price: {{ p.price | currency:'USD' }}</div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <ng-template #loading>Loading...</ng-template>
+  <ng-template #empty>No products found</ng-template>
+</div>

@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Observable } from 'rxjs';
+import { AppStateService } from './core/services/app-state.service';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +8,13 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'ecom-fe';
+  isAuthenticated$: Observable<boolean>;
+
+  constructor(private state: AppStateService) {
+    this.isAuthenticated$ = this.state.isAuthenticated$;
+  }
+
+  logout() {
+    this.state.logout();
+  }
 }
